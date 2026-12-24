@@ -5,12 +5,6 @@
 <br>
 
 <p>
-  <img src="https://img.shields.io/badge/Leaderboard-Rank_19-F5B841?style=for-the-badge&labelColor=0A0F27" alt="Rank 19">
-  <img src="https://img.shields.io/badge/Score-0.43979-E8833A?style=for-the-badge&labelColor=0A0F27" alt="Score 0.43979">
-  <img src="https://img.shields.io/badge/Finish-Top_20-2EA043?style=for-the-badge&labelColor=0A0F27" alt="Top 20">
-</p>
-
-<p>
   <img src="https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white" alt="scikit-learn">
   <img src="https://img.shields.io/badge/XGBoost-tuned-337AB7?style=flat-square" alt="XGBoost">
@@ -34,7 +28,7 @@ IIT Madras &middot; Machine Learning Practice &middot; Kaggle Tournament
 
 ## The Result
 
-A **top-20 finish** on the leaderboard, scoring **0.43979** across 38 submissions.
+**Rank 19 out of 2,632**, a **top 1% finish**, scoring **0.43979** on the private leaderboard.
 
 <p align="center">
   <img src="leaderboard.png" alt="Leaderboard, Sakshi Agarwal at Rank 19" width="780">
