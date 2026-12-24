@@ -20,7 +20,7 @@ IIT Madras &middot; Machine Learning Practice &middot; Kaggle Tournament
 &nbsp;&middot;&nbsp;
 <a href="Cinema_Audience_Forecasting.ipynb">Notebook</a>
 &nbsp;&middot;&nbsp;
-<a href="#dataset">Dataset</a>
+<a href="#dataset">Reproduce</a>
 
 </div>
 
@@ -113,14 +113,14 @@ The notebook opens with a full EDA panel: target distribution, daily and monthly
 # 1. install dependencies
 pip install -r requirements.txt
 
-# 2. unzip the full dataset (includes the 88 MB cinePOS_booking.csv)
-unzip Cinema_Dataset/Cinema_Complete_Dataset_Zip.zip -d Cinema_Dataset/
+# 2. download the competition data from Kaggle (not redistributed here)
+#    https://www.kaggle.com/competitions/Cinema_Audience_Forecasting_challenge/data
 
 # 3. open the notebook
 jupyter notebook Cinema_Audience_Forecasting.ipynb
 ```
 
-The notebook paths point at the Kaggle competition input directory; repoint them at the local `Cinema_Dataset/` folder to run offline.
+The notebook reads from the Kaggle competition input directory (`/kaggle/input/...`). On Kaggle it runs with no setup; to run locally, download the data from the competition page and point the paths at your local copy.
 
 </details>
 
@@ -131,9 +131,6 @@ The notebook paths point at the Kaggle competition input directory; repoint them
 ```
 Cinema-Audience-Forecasting-Challenge/
 ├─ Cinema_Audience_Forecasting.ipynb   end-to-end pipeline: EDA, features, models, submission
-├─ Cinema_Dataset/                     competition data
-│  ├─ booknow_*/  cinePOS_theaters/  date_info/  ...   browsable source tables
-│  └─ Cinema_Complete_Dataset_Zip.zip  full set, incl. cinePOS_booking.csv (~88 MB)
 ├─ assets/banner.png
 ├─ leaderboard.png
 ├─ requirements.txt
@@ -144,4 +141,4 @@ Cinema-Audience-Forecasting-Challenge/
 
 ## Disclaimer
 
-Completed as part of an academic Kaggle competition. The dataset is included for learning and evaluation purposes only; all rights to the competition data remain with the competition organisers.
+Completed as part of an academic Kaggle competition. The competition data is not redistributed in this repository; download it from the competition page. All rights to the data remain with the competition organisers.

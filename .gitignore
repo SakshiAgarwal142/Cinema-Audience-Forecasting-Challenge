@@ -1,0 +1,9 @@
+# Competition data (download from Kaggle, not redistributed here)
+Cinema_Dataset/
+*.csv
+*.zip
+
+# Notebook / Python artifacts
+.ipynb_checkpoints/
+__pycache__/
+submission*.csv
