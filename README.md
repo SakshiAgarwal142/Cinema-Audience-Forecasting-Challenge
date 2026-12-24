@@ -1,96 +1,150 @@
-# Cinema Audience Forecasting Challenge
+<div align="center">
 
-IIT Madras Machine Learning Practice (MLP) Kaggle Tournament
+<img src="assets/banner.png" alt="Cinema Audience Forecasting" width="100%">
 
-Competition: https://www.kaggle.com/competitions/Cinema_Audience_Forecasting_challenge
+<br>
 
-Objective: forecast daily audience counts for cinemas across India using messy, multi-source transactional and calendar data.
+<p>
+  <img src="https://img.shields.io/badge/Leaderboard-Rank_19-F5B841?style=for-the-badge&labelColor=0A0F27" alt="Rank 19">
+  <img src="https://img.shields.io/badge/Score-0.43979-E8833A?style=for-the-badge&labelColor=0A0F27" alt="Score 0.43979">
+  <img src="https://img.shields.io/badge/Finish-Top_20-2EA043?style=for-the-badge&labelColor=0A0F27" alt="Top 20">
+</p>
 
----
+<p>
+  <img src="https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white" alt="scikit-learn">
+  <img src="https://img.shields.io/badge/XGBoost-tuned-337AB7?style=flat-square" alt="XGBoost">
+  <img src="https://img.shields.io/badge/LightGBM-02569B?style=flat-square" alt="LightGBM">
+  <img src="https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white" alt="pandas">
+  <img src="https://img.shields.io/badge/Kaggle-Competition-20BEFF?style=flat-square&logo=kaggle&logoColor=white" alt="Kaggle">
+</p>
 
-## Result
+**Forecasting daily audience footfall for cinemas across India** <br>
+IIT Madras &middot; Machine Learning Practice &middot; Kaggle Tournament
 
-Finished 19th on the leaderboard with a score of 0.43979, a top-20 placement in the cohort.
+<a href="https://www.kaggle.com/competitions/Cinema_Audience_Forecasting_challenge">Competition</a>
+&nbsp;&middot;&nbsp;
+<a href="Cinema_Audience_Forecasting.ipynb">Notebook</a>
+&nbsp;&middot;&nbsp;
+<a href="#dataset">Dataset</a>
 
-![Leaderboard](leaderboard.png)
-
----
-
-## Problem Framing
-
-This is a multi-theatre panel time-series forecasting problem. The signal has three main properties:
-
-- Strong weekly seasonality (weekend footfall far above weekday)
-- Theatre-level behaviour differences (location, type, size)
-- A structural shift partway through 2023 as new theatres came online
-
-The practical insight is that audience spikes are largely supply-driven (new theatres being added), while each theatre's weekly viewing pattern stays stable and predictable.
-
----
-
-## Data and Feature Engineering
-
-Seven raw CSV sources were loaded and combined with time-safe left joins:
-
-- BookNow visits (daily audience counts, the target)
-- BookNow theatres (location, type, latitude/longitude)
-- BookNow bookings (online ticket activity)
-- CinePOS bookings (offline ticket activity, roughly 1.1M rows)
-- CinePOS theatres
-- Movie-theatre ID relation (maps BookNow IDs to CinePOS IDs)
-- Date info (calendar metadata)
-
-Preprocessing:
-
-- Aggregated transactional booking data to theatre-day level
-- Deduplicated visit records (kept the maximum audience count per theatre-day)
-- Capped the target at the 99th percentile to limit outlier influence
-- Log-transformed the target to handle right skew
-
-Engineered features:
-
-- Cyclical encodings of month and day-of-week (sine/cosine)
-- Theatre-level statistics (historical mean, standard deviation, maximum)
-- A momentum/trend factor (recent 30-day average relative to lifetime average)
-- Weekend indicator
-- Theatre-by-day-of-week interaction term
-- Target encoding for high-cardinality categoricals (theatre ID, area, type)
-
-Final modelling table: roughly 214K rows.
+</div>
 
 ---
 
-## Modelling Approach
+## The Result
 
-- Column transformer pipeline: median imputation and scaling for numeric features, target encoding for categoricals
-- Five models trained: Ridge, Random Forest, Gradient Boosting, LightGBM, and a RandomizedSearchCV-tuned XGBoost (time-series cross-validation)
-- Final submission is a blended forecast: 60% XGBoost prediction and 40% rule-based estimate (theatre-by-weekday mean plus a fraction of its standard deviation)
+A **top-20 finish** on the leaderboard, scoring **0.43979** across 38 submissions.
 
-Post-processing:
+<p align="center">
+  <img src="leaderboard.png" alt="Leaderboard, Sakshi Agarwal at Rank 19" width="780">
+</p>
 
-- 3-day rolling smoothing per theatre
-- Holiday adjustments for specific calendar dates
-- A soft floor for very low predictions
+> **The core insight:** audience spikes are **supply-driven** (new theatres coming online mid-2023), while each theatre's **weekly viewing rhythm stays stable and predictable**. The winning move was to model the stable rhythm with machine learning and guard the volatile edges with a rule-based floor.
+
+---
+
+## The Problem
+
+A multi-theatre panel time-series forecast: predict daily audience counts per cinema from messy, multi-source transactional data. Three forces shape the signal.
+
+| Force | Effect |
+| --- | --- |
+| Weekly seasonality | Weekend footfall sits far above weekday |
+| Theatre-level behaviour | Location, type and size pull each venue to its own baseline |
+| Structural shift | New theatres join partway through 2023, moving the totals |
+
+---
+
+## The Data
+
+Seven raw sources, stitched together with time-safe left joins.
+
+| Source | What it holds |
+| --- | --- |
+| BookNow visits | Daily audience counts (the target) |
+| BookNow bookings | Online ticket activity |
+| CinePOS bookings | Offline ticket activity (~1.1M rows) |
+| BookNow theatres | Location, type, latitude / longitude |
+| CinePOS theatres | Offline theatre metadata |
+| ID relation | Maps BookNow IDs to CinePOS IDs |
+| Date info | Calendar metadata |
+
+**Cleaning:** aggregate bookings to theatre-day, deduplicate visits by maximum, cap the target at the 99th percentile, log-transform to tame the skew. Final table: roughly **214K rows**.
+
+---
+
+## The Features
+
+| Group | What goes in |
+| --- | --- |
+| Time | Cyclical month and weekday (sine / cosine), weekend flag |
+| Theatre priors | Historical mean, standard deviation, maximum per theatre |
+| Momentum | 30-day recent average relative to lifetime average |
+| Interaction | Theatre by day-of-week |
+| Encoding | Target encoding for theatre ID, area and type |
+
+---
+
+## The Models
+
+Five models trained through one column-transformer pipeline (median imputation and scaling for numerics, target encoding for categoricals).
+
+| Model | Role |
+| --- | --- |
+| Ridge | Linear baseline |
+| Random Forest | Bagging baseline |
+| Gradient Boosting | Boosting baseline |
+| LightGBM | Fast gradient boosting |
+| **XGBoost (tuned)** | **Final model**, RandomizedSearchCV over TimeSeriesSplit |
+
+**Final forecast** = `0.60 x XGBoost` + `0.40 x rule-based` (theatre-by-weekday mean plus a slice of its standard deviation), then **3-day rolling smoothing**, **holiday adjustments**, and a **soft floor** on very low predictions.
 
 ---
 
 ## Exploratory Analysis
 
-The notebook includes a full EDA panel covering target distribution, daily and monthly trends, weekly patterns, area performance, booking correlation, autocorrelation, geospatial density, rolling averages, and outlier structure.
+The notebook opens with a full EDA panel: target distribution, daily and monthly trends, weekly patterns, area performance, booking correlation, autocorrelation, geospatial density, rolling averages and outlier structure.
+
+---
+
+<h2 id="dataset">Reproducing It</h2>
+
+<details>
+<summary><b>Setup and run</b></summary>
+
+<br>
+
+```bash
+# 1. install dependencies
+pip install -r requirements.txt
+
+# 2. unzip the full dataset (includes the 88 MB cinePOS_booking.csv)
+unzip Cinema_Dataset/Cinema_Complete_Dataset_Zip.zip -d Cinema_Dataset/
+
+# 3. open the notebook
+jupyter notebook Cinema_Audience_Forecasting.ipynb
+```
+
+The notebook paths point at the Kaggle competition input directory; repoint them at the local `Cinema_Dataset/` folder to run offline.
+
+</details>
 
 ---
 
 ## Repository Structure
 
-- `Cinema_Audience_Forecasting.ipynb` - full end-to-end pipeline: data loading, EDA, feature engineering, modelling, and submission
-- `Cinema_Dataset/` - the competition dataset
-  - individual source folders for the smaller tables (booknow and cinePOS theatres, bookings, visits, date info, ID relation, sample submission)
-  - `Cinema_Complete_Dataset_Zip.zip` - the complete dataset, including `cinePOS_booking.csv` (around 88 MB), which is too large to host as a loose file
-- `requirements.txt` - Python dependencies
-- `leaderboard.png` - leaderboard screenshot
-- `README.md` - project overview
-
-To reproduce, unzip `Cinema_Complete_Dataset_Zip.zip` so every source table is present, then run the notebook. The notebook paths point at the Kaggle competition input directory and can be adjusted to the local `Cinema_Dataset/` folder.
+```
+Cinema-Audience-Forecasting-Challenge/
+├─ Cinema_Audience_Forecasting.ipynb   end-to-end pipeline: EDA, features, models, submission
+├─ Cinema_Dataset/                     competition data
+│  ├─ booknow_*/  cinePOS_theaters/  date_info/  ...   browsable source tables
+│  └─ Cinema_Complete_Dataset_Zip.zip  full set, incl. cinePOS_booking.csv (~88 MB)
+├─ assets/banner.png
+├─ leaderboard.png
+├─ requirements.txt
+└─ README.md
+```
 
 ---
 
