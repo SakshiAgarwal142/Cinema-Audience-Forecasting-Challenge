@@ -2,9 +2,17 @@
 
 IIT Madras Machine Learning Practice (MLP) Kaggle Tournament
 
+Competition: https://www.kaggle.com/competitions/Cinema_Audience_Forecasting_challenge
+
 Objective: forecast daily audience counts for cinemas across India using messy, multi-source transactional and calendar data.
 
-Result: finished 19th on the leaderboard, a top-20 placement in the cohort.
+---
+
+## Result
+
+Finished 19th on the leaderboard with a score of 0.43979, a top-20 placement in the cohort.
+
+![Leaderboard](leaderboard.png)
 
 ---
 
@@ -27,7 +35,8 @@ Seven raw CSV sources were loaded and combined with time-safe left joins:
 - BookNow visits (daily audience counts, the target)
 - BookNow theatres (location, type, latitude/longitude)
 - BookNow bookings (online ticket activity)
-- CinePOS bookings (offline ticket activity)
+- CinePOS bookings (offline ticket activity, roughly 1.1M rows)
+- CinePOS theatres
 - Movie-theatre ID relation (maps BookNow IDs to CinePOS IDs)
 - Date info (calendar metadata)
 
@@ -65,21 +74,26 @@ Post-processing:
 
 ---
 
-## Repository Structure
-
-- `Cinema_Audience_Forecasting.ipynb` - full end-to-end pipeline: data loading, EDA, feature engineering, modelling, and submission
-- `README.md` - project overview
-
-The raw competition dataset is not redistributed here. The notebook reads from the Kaggle competition input path.
-
----
-
 ## Exploratory Analysis
 
 The notebook includes a full EDA panel covering target distribution, daily and monthly trends, weekly patterns, area performance, booking correlation, autocorrelation, geospatial density, rolling averages, and outlier structure.
 
 ---
 
+## Repository Structure
+
+- `Cinema_Audience_Forecasting.ipynb` - full end-to-end pipeline: data loading, EDA, feature engineering, modelling, and submission
+- `Cinema_Dataset/` - the competition dataset
+  - individual source folders for the smaller tables (booknow and cinePOS theatres, bookings, visits, date info, ID relation, sample submission)
+  - `Cinema_Complete_Dataset_Zip.zip` - the complete dataset, including `cinePOS_booking.csv` (around 88 MB), which is too large to host as a loose file
+- `requirements.txt` - Python dependencies
+- `leaderboard.png` - leaderboard screenshot
+- `README.md` - project overview
+
+To reproduce, unzip `Cinema_Complete_Dataset_Zip.zip` so every source table is present, then run the notebook. The notebook paths point at the Kaggle competition input directory and can be adjusted to the local `Cinema_Dataset/` folder.
+
+---
+
 ## Disclaimer
 
-Completed as part of an academic Kaggle competition. Data was used solely for learning and evaluation purposes.
+Completed as part of an academic Kaggle competition. The dataset is included for learning and evaluation purposes only; all rights to the competition data remain with the competition organisers.
